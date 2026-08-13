@@ -1,0 +1,1014 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#071018;--panel:#0d1722;--panel2:#111e2b;--line:#223244;--text:#eef6ff;--muted:#8fa6bb;--accent:#70d6c5;--warn:#ffbd66;--red:#ff7b7b;--blue:#84b8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 25% 0,#102331,#071018 45%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);padding:28px 18px;position:sticky;top:0;height:100vh;background:#08121cdd;backdrop-filter:blur(16px)}
+.brand{font-weight:800;letter-spacing:-.5px;font-size:18px}.brand small{display:block;color:var(--accent);font-weight:700;letter-spacing:1.6px;font-size:10px;margin-top:5px}.nav{margin-top:34px}.nav div{padding:10px 12px;border-radius:10px;color:var(--muted);font-size:13px;margin:3px 0}.nav .on{background:#132433;color:#fff}.main{padding:38px 48px;max-width:1400px;width:100%}.hero h1{font-size:40px;letter-spacing:-1.7px;margin:0 0 8px}.hero p{color:var(--muted);margin:0 0 24px;max-width:800px;line-height:1.6}.search{display:flex;gap:12px}.search textarea{width:100%;min-height:92px;background:#0b1621;border:1px solid #2a3b4e;color:#fff;border-radius:16px;padding:18px;font:inherit;resize:vertical;outline:none}.search textarea:focus{border-color:var(--accent)}button{background:var(--accent);border:0;color:#04231f;font-weight:800;border-radius:14px;padding:0 24px;cursor:pointer;min-width:145px}.status{color:var(--muted);margin-top:11px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:24px}.card{background:linear-gradient(180deg,#0f1c28,#0b1620);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 10px 35px #0003}.scorehero{grid-column:span 4}.recommend{grid-column:span 8}.metric{grid-column:span 2}.trend{grid-column:span 7}.risk{grid-column:span 5}.labs{grid-column:span 7}.papers{grid-column:span 5}.people{grid-column:span 12}.kicker{font-size:10px;letter-spacing:1.7px;color:var(--muted);text-transform:uppercase;font-weight:800}.big{font-size:58px;font-weight:850;letter-spacing:-3px;margin-top:8px}.big span{font-size:18px;color:var(--muted);letter-spacing:0}.rec{font-size:31px;font-weight:850;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.55}.metric strong{display:block;font-size:29px;margin-top:9px}.bar{height:6px;background:#1a2938;border-radius:99px;margin-top:13px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:99px}.section-title{font-size:18px;margin:3px 0 18px}.lab{display:grid;grid-template-columns:1fr 120px 52px;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #1f3040}.lab:first-of-type{border-top:0}.labname{font-weight:700}.labmeta{color:var(--muted);font-size:11px;margin-top:3px}.mini{height:7px;background:#172737;border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;background:var(--accent)}.paper{padding:12px 0;border-top:1px solid #1f3040}.paper:first-of-type{border-top:0}.paper a{color:#eaf4ff;text-decoration:none;font-weight:650;line-height:1.35}.paper div{font-size:11px;color:var(--muted);margin-top:5px}.pill{display:inline-block;background:#162938;color:#b8ccdc;padding:6px 9px;border-radius:999px;margin:4px 5px 0 0;font-size:11px}.riskitem{padding:12px 0;border-top:1px solid #1f3040;line-height:1.45;font-size:13px}.hidden{display:none}.warning{color:#ffc979}.foot{color:#70879a;font-size:11px;line-height:1.5;margin:24px 0 45px}@media(max-width:950px){.shell{grid-template-columns:1fr}.side{display:none}.main{padding:24px}.scorehero,.recommend,.trend,.risk,.labs,.papers,.people{grid-column:span 12}.metric{grid-column:span 4}}@media(max-width:600px){.search{display:block}.search button{height:52px;width:100%;margin-top:10px}.metric{grid-column:span 6}.hero h1{font-size:31px}}
+</style>
+<style>
+/* v1.8 project composer layout */
+.project-composer-v11{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:14px !important;
+  width:100% !important;
+}
+.project-composer-v11 .project-question-row{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 190px !important;
+  gap:14px !important;
+  width:100% !important;
+}
+.project-composer-v11 .project-meta-row{
+  display:grid !important;
+  grid-template-columns:minmax(220px,1fr) minmax(260px,1fr) minmax(220px,1fr) auto !important;
+  gap:12px !important;
+  align-items:stretch !important;
+}
+.project-composer-v11 textarea{
+  width:100% !important;
+  min-height:128px !important;
+  box-sizing:border-box !important;
+}
+.project-composer-v11 input{
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+.project-composer-v11 .pi-actions{
+  display:flex !important;
+  gap:8px !important;
+  align-items:stretch !important;
+}
+.project-composer-v11 .pi-actions button{
+  white-space:nowrap !important;
+  height:auto !important;
+  min-height:52px !important;
+}
+@media(max-width:1050px){
+  .project-composer-v11 .project-meta-row{grid-template-columns:1fr 1fr !important;}
+}
+@media(max-width:720px){
+  .project-composer-v11 .project-question-row,
+  .project-composer-v11 .project-meta-row{grid-template-columns:1fr !important;}
+  .project-composer-v11 .pi-actions{flex-wrap:wrap !important;}
+}
+</style>
+
+
+<style>
+/* v1.8 — Fashionable research-tech background */
+:root{
+  --glass-bg:rgba(13,24,36,.72);
+  --glass-border:rgba(157,214,255,.10);
+  --soft-shadow:0 18px 60px rgba(0,0,0,.28);
+}
+
+html{
+  background:#08111b;
+}
+
+body{
+  position:relative;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(0,229,204,.10), transparent 26%),
+    radial-gradient(circle at 85% 18%, rgba(104,91,255,.12), transparent 30%),
+    radial-gradient(circle at 70% 72%, rgba(0,153,255,.08), transparent 28%),
+    linear-gradient(135deg,#071019 0%,#0b1623 42%,#0d1825 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+
+/* subtle scientific grid */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.20;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.15));
+  z-index:0;
+}
+
+/* soft floating glows */
+body::after{
+  content:"";
+  position:fixed;
+  width:540px;
+  height:540px;
+  right:-180px;
+  top:20%;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(93,100,255,.12),rgba(0,220,255,.04) 45%,transparent 70%);
+  filter:blur(18px);
+  z-index:0;
+  animation:floatGlow 14s ease-in-out infinite alternate;
+}
+
+@keyframes floatGlow{
+  from{transform:translate3d(0,-18px,0) scale(1)}
+  to{transform:translate3d(-55px,35px,0) scale(1.08)}
+}
+
+.shell,.main,.side{
+  position:relative;
+  z-index:1;
+}
+
+.side{
+  background:linear-gradient(180deg,rgba(6,15,24,.92),rgba(8,18,28,.82)) !important;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-right:1px solid rgba(138,206,255,.08);
+  box-shadow:18px 0 60px rgba(0,0,0,.18);
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(124,209,255,.10) !important;
+  background:
+    linear-gradient(135deg,rgba(13,28,42,.78),rgba(10,20,31,.70)) !important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:var(--soft-shadow);
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  right:-70px;
+  top:-100px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,232,205,.10),transparent 68%);
+  pointer-events:none;
+}
+
+.card{
+  background:
+    linear-gradient(180deg,rgba(15,29,43,.76),rgba(10,20,31,.72)) !important;
+  border:1px solid var(--glass-border) !important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:
+    0 16px 40px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.025);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+
+.card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(98,230,215,.18) !important;
+  box-shadow:
+    0 20px 55px rgba(0,0,0,.28),
+    0 0 0 1px rgba(73,222,206,.025);
+}
+
+textarea,input{
+  background:rgba(8,18,28,.70) !important;
+  border-color:rgba(135,205,255,.11) !important;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+
+textarea:focus,input:focus{
+  border-color:rgba(57,226,207,.38) !important;
+  box-shadow:0 0 0 3px rgba(57,226,207,.06);
+  background:rgba(8,18,28,.88) !important;
+}
+
+button{
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+
+button:hover{
+  transform:translateY(-1px);
+  filter:brightness(1.06);
+  box-shadow:0 14px 34px rgba(0,0,0,.25);
+}
+
+.nav div{
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+
+.nav div:hover{
+  background:rgba(255,255,255,.035);
+  transform:translateX(2px);
+}
+
+/* accent line across content */
+.main::before{
+  content:"";
+  display:block;
+  height:1px;
+  margin:0 0 18px;
+  background:linear-gradient(90deg,transparent,rgba(61,231,211,.22),rgba(111,100,255,.18),transparent);
+}
+
+/* keep long pages visually soft */
+.main{
+  padding-bottom:80px;
+}
+
+/* reduce animation for accessibility */
+@media (prefers-reduced-motion: reduce){
+  body::after{animation:none}
+  .card,.nav div,button{transition:none}
+}
+</style>
+
+
+<style>
+/* ============================================================
+   v1.8 Aurora Research-Tech Visual System
+   ============================================================ */
+:root{
+  --bg-deep:#07112b;
+  --bg-blue:#0a1f45;
+  --bg-violet:#25145f;
+  --cyan:#28e7ff;
+  --teal:#34f3d0;
+  --purple:#8d5cff;
+  --magenta:#e95cff;
+  --glass:rgba(10,24,54,.62);
+  --glass-strong:rgba(9,22,49,.82);
+  --glass-border:rgba(74,223,255,.20);
+  --text-soft:#a9bed8;
+}
+
+/* Replace the nearly-black canvas with a clearly visible navy / indigo gradient */
+html,body{
+  background:#07112b !important;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1000px 700px at 88% 6%, rgba(36,214,255,.23), transparent 56%),
+    radial-gradient(900px 680px at 68% 5%, rgba(135,62,255,.25), transparent 55%),
+    radial-gradient(850px 700px at 13% 76%, rgba(0,185,255,.16), transparent 58%),
+    radial-gradient(900px 760px at 93% 70%, rgba(231,66,255,.17), transparent 57%),
+    linear-gradient(135deg,#071229 0%,#0b2147 34%,#16184a 68%,#25124d 100%) !important;
+  background-attachment:fixed !important;
+}
+
+/* luminous research constellation field */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.75;
+  background-image:
+    radial-gradient(circle at 8% 12%,rgba(66,234,255,.55) 0 1px,transparent 2px),
+    radial-gradient(circle at 17% 25%,rgba(167,95,255,.55) 0 1px,transparent 2px),
+    radial-gradient(circle at 31% 14%,rgba(83,199,255,.40) 0 1px,transparent 2px),
+    radial-gradient(circle at 48% 8%,rgba(207,80,255,.55) 0 1px,transparent 2px),
+    radial-gradient(circle at 63% 18%,rgba(43,231,255,.52) 0 1px,transparent 2px),
+    radial-gradient(circle at 77% 11%,rgba(127,93,255,.60) 0 1px,transparent 2px),
+    radial-gradient(circle at 92% 24%,rgba(55,240,255,.64) 0 1px,transparent 2px),
+    linear-gradient(rgba(77,210,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(77,210,255,.025) 1px,transparent 1px);
+  background-size:auto,auto,auto,auto,auto,auto,auto,52px 52px,52px 52px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.28));
+}
+
+/* neon wave ribbon */
+body::after{
+  content:"";
+  position:fixed;
+  width:125%;
+  height:280px;
+  left:-10%;
+  top:48vh;
+  z-index:0;
+  pointer-events:none;
+  opacity:.78;
+  background:
+    radial-gradient(ellipse at 12% 45%,rgba(31,220,255,.28),transparent 34%),
+    radial-gradient(ellipse at 48% 60%,rgba(41,141,255,.22),transparent 38%),
+    radial-gradient(ellipse at 78% 48%,rgba(146,58,255,.28),transparent 36%),
+    radial-gradient(ellipse at 95% 62%,rgba(241,70,255,.24),transparent 28%);
+  filter:blur(20px) saturate(135%);
+  transform:rotate(-5deg);
+  animation:auroraWave 12s ease-in-out infinite alternate;
+}
+@keyframes auroraWave{
+  from{transform:translate3d(-2%,0,0) rotate(-5deg) scale(1)}
+  to{transform:translate3d(3%,18px,0) rotate(-2deg) scale(1.06)}
+}
+
+.shell,.main,.side{position:relative;z-index:2}
+
+/* brighter left rail */
+.side{
+  background:
+    linear-gradient(180deg,rgba(5,17,42,.92),rgba(9,20,47,.82)) !important;
+  border-right:1px solid rgba(62,219,255,.18) !important;
+  box-shadow:
+    16px 0 70px rgba(1,8,28,.42),
+    inset -1px 0 rgba(142,81,255,.12);
+  backdrop-filter:blur(22px) saturate(125%);
+  -webkit-backdrop-filter:blur(22px) saturate(125%);
+}
+
+/* Gradient branding */
+.brand{
+  position:relative;
+}
+.brand::before{
+  content:"";
+  position:absolute;
+  left:-12px;
+  top:-12px;
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(50,231,255,.12),transparent 68%);
+  pointer-events:none;
+}
+
+/* active navigation neon */
+.nav div.active,
+.nav div:first-child{
+  background:
+    linear-gradient(90deg,rgba(23,222,238,.16),rgba(112,71,255,.28)) !important;
+  border:1px solid rgba(61,233,255,.28);
+  box-shadow:
+    inset 3px 0 0 var(--cyan),
+    0 0 24px rgba(66,162,255,.08);
+}
+.nav div:hover{
+  background:linear-gradient(90deg,rgba(40,228,255,.08),rgba(135,80,255,.14)) !important;
+  color:#f5fbff !important;
+}
+
+/* HERO: brighter blue/purple glass rather than black */
+.hero{
+  background:
+    linear-gradient(135deg,rgba(8,33,70,.74),rgba(32,23,78,.64)) !important;
+  border:1px solid rgba(65,230,255,.22) !important;
+  box-shadow:
+    0 25px 70px rgba(4,9,35,.32),
+    0 0 0 1px rgba(131,75,255,.06),
+    inset 0 1px rgba(255,255,255,.035);
+}
+
+/* main title gradient like the approved mock */
+.hero h1,
+h1{
+  color:#eef8ff !important;
+  letter-spacing:-1.8px;
+}
+.hero h1 .accent,
+h1 .accent{
+  background:linear-gradient(90deg,var(--teal),#43b8ff 47%,#a46cff 77%,#f45cff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* glass cards with a more colorful edge */
+.card{
+  background:
+    linear-gradient(145deg,rgba(9,31,68,.72),rgba(24,21,67,.65)) !important;
+  border:1px solid rgba(89,213,255,.15) !important;
+  box-shadow:
+    0 18px 55px rgba(1,7,28,.30),
+    inset 0 1px rgba(255,255,255,.025);
+  backdrop-filter:blur(18px) saturate(122%);
+  -webkit-backdrop-filter:blur(18px) saturate(122%);
+}
+.card:hover{
+  border-color:rgba(55,232,255,.30) !important;
+  box-shadow:
+    0 24px 68px rgba(4,8,34,.38),
+    0 0 28px rgba(92,84,255,.08);
+}
+
+/* input panels */
+textarea,input{
+  background:
+    linear-gradient(135deg,rgba(5,21,51,.76),rgba(16,17,54,.72)) !important;
+  border:1px solid rgba(87,194,255,.19) !important;
+}
+textarea:focus,input:focus{
+  border-color:rgba(43,233,255,.58) !important;
+  box-shadow:
+    0 0 0 3px rgba(43,233,255,.07),
+    0 0 26px rgba(112,74,255,.08) !important;
+}
+
+/* Primary CTA becomes the cyan-blue-violet gradient from the approved concept */
+button,
+#go,
+#predict{
+  background:
+    linear-gradient(135deg,#1ed9e2 0%,#35adff 42%,#7966ff 72%,#cc57ef 100%) !important;
+  color:white !important;
+  border:1px solid rgba(143,240,255,.22) !important;
+  box-shadow:
+    0 13px 34px rgba(39,112,255,.22),
+    0 0 30px rgba(141,75,255,.10);
+}
+button:hover,
+#go:hover,
+#predict:hover{
+  filter:brightness(1.10) saturate(112%);
+  box-shadow:
+    0 17px 42px rgba(30,164,255,.26),
+    0 0 38px rgba(204,78,255,.15);
+}
+
+/* secondary buttons distinguish themselves */
+#resolveProjectPI,#inferPIs,#resolveAbstractPI{
+  background:
+    linear-gradient(135deg,rgba(5,175,190,.92),rgba(94,67,235,.90)) !important;
+}
+
+/* colored score bars */
+.mini{
+  background:rgba(128,179,255,.10) !important;
+}
+.mini i{
+  background:linear-gradient(90deg,var(--teal),#4bbcff,#8a6bff,var(--magenta)) !important;
+  box-shadow:0 0 16px rgba(74,209,255,.18);
+}
+
+/* score numbers pop */
+.big,.score,.rec{
+  text-shadow:0 0 26px rgba(85,191,255,.09);
+}
+
+/* section divider */
+.main::before{
+  background:
+    linear-gradient(90deg,transparent,rgba(37,229,255,.35),rgba(125,80,255,.28),rgba(233,76,255,.20),transparent) !important;
+}
+
+/* aurora glow behind Abstract Impact */
+#abstractPredictor{
+  position:relative;
+  overflow:hidden;
+}
+#abstractPredictor::before{
+  content:"";
+  position:absolute;
+  width:460px;
+  height:330px;
+  right:-100px;
+  top:-110px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 40% 45%,rgba(30,224,255,.20),transparent 40%),
+    radial-gradient(circle at 68% 48%,rgba(159,65,255,.19),transparent 45%);
+  filter:blur(12px);
+}
+
+/* a gentle cyan/purple horizon line on major blocks */
+.card::after{
+  content:"";
+  position:absolute;
+  left:8%;
+  right:8%;
+  top:0;
+  height:1px;
+  opacity:.22;
+  background:linear-gradient(90deg,transparent,#28e7ff,#8f66ff,#e65cff,transparent);
+  pointer-events:none;
+}
+.card{position:relative;overflow:hidden}
+
+/* responsive */
+@media(max-width:900px){
+  body::after{opacity:.45}
+  .side{backdrop-filter:blur(16px)}
+}
+
+/* accessibility */
+@media(prefers-reduced-motion:reduce){
+  body::after{animation:none}
+}
+</style>
+
+</head><body><div class="shell"><aside class="side"><div class="brand">Research Intelligence <span style="font-size:11px;color:#72d8ca;vertical-align:middle">v1.8</span><small>PROJECT DECISION ENGINE</small></div><div class="nav"><div class="on">◉ Overview</div><div>🔥 Field Trend</div><div>💡 Novelty</div><div>🧪 Feasibility</div><div>🌐 Related Labs</div><div>⚔ Competition</div><div>🚨 Scooping Risk</div><div>💵 Active Grants</div><div>🧬 Preprints</div><div>📈 Publication</div><div id="navAbstract" style="cursor:pointer" onclick="document.getElementById('abstractPredictor').scrollIntoView({behavior:'smooth',block:'start'})">📝 Abstract Impact</div><div>📚 Evidence</div></div></aside><main class="main"><section class="hero"><h1>Let Your Research Take Off</h1><p>Turn a research idea into a first-pass, evidence-linked intelligence report using live public literature and research-network signals.</p><div class="search"><textarea id="q" placeholder="Example: Can spatial transcriptomics identify early immune escape mechanisms in pancreatic cancer?"></textarea>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+  <input id="projectPI" placeholder="Your PI / lab head (optional — smart resolve)" style="background:#0b1621;border:1px solid #2a3b4e;color:#fff;border-radius:12px;padding:12px;font:inherit;outline:none">
+  <input id="projectInstitution" placeholder="Institution / laboratory (auto-filled when PI resolves)" style="background:#0b1621;border:1px solid #2a3b4e;color:#fff;border-radius:12px;padding:12px;font:inherit;outline:none">
+</div>
+<input id="projectCollaborators" placeholder="Key collaborators / senior support (optional)" style="width:100%;box-sizing:border-box;margin-top:10px;background:#0b1621;border:1px solid #2a3b4e;color:#fff;border-radius:12px;padding:12px;font:inherit;outline:none">
+<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+  <button type="button" id="resolveProjectPI" style="width:auto;height:36px;padding:0 12px">Verify PI</button>
+  <button type="button" id="inferPIs" style="width:auto;height:36px;padding:0 12px">Find related PIs</button>
+</div>
+<div id="projectPIStatus" class="sub" style="margin-top:6px"></div>
+<div id="projectPICandidates" style="margin-top:8px"></div>
+<div id="relatedPIList" class="sub" style="margin-top:6px"></div>
+
+<button id="go">Analyze →</button></div><div style="margin-top:10px"><button type="button" onclick="document.getElementById('abstractPredictor').scrollIntoView({behavior:'smooth'})" style="width:auto;height:38px;padding:0 16px;border-radius:10px">📝 Jump to Abstract Impact</button></div><div id="status" class="status">No account or API key required for the default public-data mode.</div></section>
+<section id="results" class="grid hidden">
+<div class="card scorehero"><div class="kicker">Overall project score</div><div class="big" id="overall">—<span>/100</span></div><div class="sub" id="counts"></div></div>
+<div class="card recommend"><div class="kicker">Recommendation</div><div class="rec" id="rec">—</div><div class="sub">This is a decision-support signal, not a guarantee. Every score below should be interpreted alongside its underlying public evidence.</div></div>
+<div class="card metric"><div class="kicker">Hotness</div><strong id="s_hot">—</strong><div class="bar"><div id="b_hot" class="fill"></div></div></div>
+<div class="card metric"><div class="kicker">Novelty</div><strong id="s_nov">—</strong><div class="bar"><div id="b_nov" class="fill"></div></div></div>
+<div class="card metric"><div class="kicker">Application</div><strong id="s_app">—</strong><div class="bar"><div id="b_app" class="fill"></div></div></div>
+<div class="card metric"><div class="kicker">Feasibility</div><strong id="s_fea">—</strong><div class="bar"><div id="b_fea" class="fill"></div></div></div>
+<div class="card metric"><div class="kicker">Publication</div><strong id="s_pub">—</strong><div class="bar"><div id="b_pub" class="fill"></div></div></div>
+<div class="card metric"><div class="kicker">Competition</div><strong id="s_com">—</strong><div class="bar"><div id="b_com" class="fill"></div></div></div><div class="card metric"><div class="kicker">Scooping</div><strong id="s_sco">—</strong><div class="bar"><div id="b_sco" class="fill"></div></div></div>
+
+<div class="card scorehero">
+  <div class="kicker">PROJECT IMPACT POTENTIAL</div>
+  <div class="big" id="projectImpact">—<span>/100</span></div>
+  <div class="sub" id="projectImpactTier"></div>
+</div>
+<div class="card scorehero">
+  <div class="kicker">BLIND PROJECT IMPACT</div>
+  <div class="big" id="blindProjectImpact">—<span>/100</span></div>
+  <div class="sub">Idea + feasibility + application, before lab context</div>
+</div>
+<div class="card recommend">
+  <div class="kicker">PUBLICATION CEILING</div>
+  <div class="rec" id="projectPubCeiling">—</div>
+  <div class="sub" id="projectPredictionConfidence"></div>
+  <div class="sub" id="projectInputSpecificity" style="margin-top:6px"></div>
+</div>
+
+<div class="card papers">
+  <div class="section-title">Journal Tier Probability</div>
+  <div id="projectTierProbabilities"></div>
+  <div class="foot" style="margin-top:10px">Broad decision-support tiers, not a guarantee of journal acceptance or exact impact factor.</div>
+</div>
+
+<div class="card people">
+  <div class="section-title">Lab / Ecosystem Advantage</div>
+  <div class="sub" id="projectEcoStatus" style="margin-bottom:10px"></div>
+  <div id="projectEcoDims"></div>
+  <div class="sub" id="projectLift" style="margin-top:10px"></div>
+</div>
+
+
+
+<div class="card recommend">
+  <div class="kicker">TOP-JOURNAL PROBABILITY</div>
+  <div class="score" id="topJournalProbability">—<span>%</span></div>
+  <div class="rec" id="topJournalVerdict" style="font-size:24px;margin-top:6px">—</div>
+  <div class="sub" id="natureScaleProbability" style="margin-top:8px"></div>
+  <div class="sub" id="topJournalConfidence"></div>
+</div>
+
+<div class="card papers">
+  <div class="section-title">Impact-Factor Probability Distribution</div>
+  <div id="ifProbabilityBands"></div>
+  <div class="foot" style="margin-top:12px">
+    Uses current journal IF bands as reference tiers. This is a probabilistic publication-ceiling model, not a guarantee of acceptance or article citation impact.
+  </div>
+</div>
+
+<div class="card papers">
+  <div class="section-title">Why this result?</div>
+  <div id="overallAssessment" style="font-size:24px;font-weight:800;margin-bottom:12px"></div>
+
+  <div class="kicker">WHY THIS SCORE</div>
+  <div id="whyScore" style="margin-top:8px"></div>
+
+  <div class="kicker" style="margin-top:16px">PI / LAB FACTOR</div>
+  <div id="labFactorAnalysis" class="sub" style="font-size:16px;line-height:1.7;margin-top:6px"></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+    <div>
+      <div class="kicker">MAIN STRENGTHS</div>
+      <div id="mainStrengths" style="margin-top:8px"></div>
+    </div>
+    <div>
+      <div class="kicker">MAIN WEAKNESSES</div>
+      <div id="mainWeaknesses" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="kicker" style="margin-top:16px">KEY RISKS</div>
+  <div id="keyRisks" style="margin-top:8px"></div>
+
+  <div class="kicker" style="margin-top:16px">WHAT WOULD RAISE THE CEILING?</div>
+  <div id="recommendedActions" style="margin-top:8px"></div>
+</div>
+
+<div class="card people">
+  <div class="section-title">PI Intelligence</div>
+  <div id="resolvedPIProject" class="sub"></div>
+  <div id="piAuthorityClass" style="font-size:22px;font-weight:800;margin-top:12px"></div>
+
+  <div style="margin-top:14px">
+    <div class="kicker">RESEARCH DIRECTIONS</div>
+    <div id="piResearchDirections" class="sub" style="font-size:16px;line-height:1.7"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:10px;margin-top:14px">
+    <div class="riskitem"><div class="kicker">CITATIONS</div><b id="piCitations" style="font-size:22px">—</b></div>
+    <div class="riskitem"><div class="kicker">H-INDEX</div><b id="piHindex" style="font-size:22px">—</b></div>
+    <div class="riskitem"><div class="kicker">WORKS</div><b id="piWorks" style="font-size:22px">—</b></div>
+    <div class="riskitem"><div class="kicker">CITATIONS / WORK</div><b id="piCitationsPerWork" style="font-size:22px">—</b></div>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="kicker">AUTHORITY COMPONENTS</div>
+    <div id="piAuthorityMetrics" style="margin-top:8px"></div>
+  </div>
+
+  <div style="margin-top:14px">
+    <div class="kicker">REPRESENTATIVE RECENT WORK</div>
+    <div id="piRepresentativeWorks" class="sub"></div>
+  </div>
+
+  <div style="margin-top:16px">
+    <div class="section-title" style="font-size:20px">Related PIs / Labs</div>
+    <div id="relatedPIsProject" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div class="card papers">
+  <div class="section-title">Project Impact Drivers</div>
+  <div id="projectImpactDims"></div>
+</div>
+<div class="card trend"><div class="section-title">Field momentum</div><canvas id="trendChart" height="115"></canvas><div class="sub" id="growth"></div></div>
+<div class="card risk"><div class="section-title">Decision risks</div><div id="risks"></div></div>
+<div class="card labs"><div class="section-title">Who may be working nearby?</div><div class="sub" style="margin-bottom:12px">Institution-level public activity signal. It does not reveal unpublished work.</div><div id="labs"></div></div>
+<div class="card papers"><div class="section-title">Recent PubMed evidence</div><div id="papers"></div></div>
+<div class="card people"><div class="section-title">Active grants & recent preprints</div><div id="futureSignals"></div></div><div class="card people"><div class="section-title">Researchers & topic signals in the OpenAlex sample</div><div id="people"></div><div id="topics" style="margin-top:12px"></div></div>
+</section>
+
+<section class="card" id="abstractPredictor" style="margin-top:22px">
+  <div class="kicker">ABSTRACT → SCIENTIFIC IMPACT → PUBLICATION CEILING</div>
+  <div class="section-title" style="margin-top:8px;font-size:30px">Abstract Impact Predictor v1.8</div>
+  <div class="sub" style="margin:8px 0 16px">
+    First evaluate the scientific idea itself — hotness, timeliness, importance, breakthrough potential, novelty and originality — then separately evaluate evidence maturity.
+  </div>
+  <textarea id="abs" placeholder="Paste your abstract here..."
+    style="width:100%;min-height:220px;background:#0b1621;border:1px solid #2a3b4e;color:#fff;border-radius:14px;padding:16px;font:inherit;resize:vertical;outline:none"></textarea>
+  
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+  <input id="piName" placeholder="PI / senior author (optional — smart resolve)" style="background:#0b1621;border:1px solid #2a3b4e;color:#fff;border-radius:12px;padding:14px;font:inherit;outline:none">
+  <input id="institution" placeholder="Institution / lab (optional)" style="background:#0b1621;border:1px solid #2a3b4e;color:#fff;border-radius:12px;padding:14px;font:inherit;outline:none">
+</div>
+<input id="collaborators" placeholder="Key senior collaborators, separated by commas (optional)" style="width:100%;box-sizing:border-box;margin-top:12px;background:#0b1621;border:1px solid #2a3b4e;color:#fff;border-radius:12px;padding:14px;font:inherit;outline:none">
+<div style="display:flex;gap:8px;margin-top:8px">
+  <button type="button" id="resolveAbstractPI" style="width:auto;height:36px;padding:0 12px">Verify PI</button>
+</div>
+<div id="abstractPIStatus" class="sub" style="margin-top:6px"></div>
+<div id="abstractPICandidates" style="margin-top:8px"></div>
+
+<div class="sub" style="margin-top:8px">Author/lab context is kept separate from the blind scientific score. v1.8 does not infer private reviewer/editor relationships.</div>
+<button id="predict" style="height:54px;margin-top:12px">Predict scientific impact →</button>
+
+  <div id="pstatus" class="status"></div>
+
+  <div id="pubPrediction" class="hidden" style="margin-top:18px">
+    <div class="grid" style="margin-top:0">
+      <div class="card scorehero">
+        <div class="kicker">CONCEPTUAL IMPACT</div>
+        <div class="big" id="conceptscore">—<span>/100</span></div>
+        <div class="sub" id="conceptceiling"></div>
+      </div>
+
+      <div class="card scorehero">
+        <div class="kicker">EVIDENCE MATURITY</div>
+        <div class="big" id="maturityscore">—<span>/100</span></div>
+        <div class="sub" id="evidenceceiling"></div>
+      </div>
+
+      <div class="card recommend">
+        <div class="kicker">PUBLICATION CEILING</div>
+        <div class="rec" id="ifband">—</div>
+        <div class="sub" id="pptier"></div>
+        <div class="sub" id="pprob" style="margin-top:10px"></div>
+      </div>
+
+      
+<div class="card scorehero">
+  <div class="kicker">BLIND SCIENTIFIC SCORE</div>
+  <div class="big" id="blindscore">—<span>/100</span></div>
+  <div class="sub">Abstract/content only — author identity excluded</div>
+</div>
+
+<div class="card scorehero">
+  <div class="kicker">REAL-WORLD PUBLICATION POTENTIAL</div>
+  <div class="big" id="realworldscore">—<span>/100</span></div>
+  <div class="sub" id="authoritylift">Authority lift: —</div>
+</div>
+
+<div class="card people">
+  <div class="section-title">Scientific Ecosystem Advantage</div>
+  <div class="sub" id="ecostatus" style="margin-bottom:10px"></div>
+  <div id="ecodims"></div>
+</div>
+
+<div class="card papers">
+        <div class="section-title">Scientific impact profile</div>
+        <div id="conceptdims"></div>
+      </div>
+
+      <div class="card people">
+        <div class="section-title">Evidence maturity profile</div>
+        <div id="evidencedims"></div>
+      </div>
+
+      <div class="card labs">
+        <div class="section-title">What limits the conceptual ceiling?</div>
+        <div id="conceptlimit"></div>
+      </div>
+
+      <div class="card labs">
+        <div class="section-title">What limits the current evidence?</div>
+        <div id="evidencelimit"></div>
+      </div>
+
+      <div class="card papers">
+        <div class="section-title">What could raise the publication ceiling?</div>
+        <div id="puplift"></div>
+      </div>
+    </div>
+    <div class="foot" id="pnote"></div>
+  </div>
+</section>
+
+<div id="method" class="foot"></div></main></div>
+<script>
+let chart;
+const $=id=>document.getElementById(id); const esc=s=>(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+function score(id,v){$(id).textContent=v; $('b_'+id.slice(2)).style.width=v+'%'}
+$('go').onclick=async()=>{let q=$('q').value.trim();if(q.length<3)return;$('go').disabled=true;$('status').textContent='Searching PubMed + OpenAlex and calculating public-data signals…';try{let r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,pi_name:$('projectPI').value,institution:$('projectInstitution').value,collaborators:$('projectCollaborators').value})});let d=await r.json();if(d.error)throw new Error(d.error);render(d);$('status').textContent=d.errors?.length?'Analysis complete with some source warnings.':'Analysis complete.'}catch(e){$('status').innerHTML='<span class="warning">'+esc(e.message)+'</span>'}finally{$('go').disabled=false}};
+function render(d){$('results').classList.remove('hidden');$('overall').innerHTML=d.overall+'<span>/100</span>';
+    $('projectImpact').innerHTML=(d.real_world_project_impact ?? '—')+'<span>/100</span>';
+    $('blindProjectImpact').innerHTML=(d.blind_project_impact ?? '—')+'<span>/100</span>';
+    $('projectImpactTier').textContent=d.project_impact_tier || 'Impact estimate unavailable';
+    const pbi=d.publication_intelligence||{};
+    $('projectPubCeiling').textContent=pbi.publication_ceiling||'—';
+    $('projectPredictionConfidence').textContent='Prediction confidence: '+(pbi.prediction_confidence??'—')+'/100';
+    $('projectInputSpecificity').textContent='Input specificity: '+(pbi.input_specificity_label||'—')+' ('+(pbi.input_specificity??'—')+'/100)';
+    const tp=pbi.journal_tier_probabilities||{};
+    $('projectTierProbabilities').innerHTML=[
+      ['Top-tier / >40-equivalent',tp.top_tier_gt40],
+      ['20–40 tier',tp.if_20_40],
+      ['10–20 tier',tp.if_10_20],
+      ['<10 tier',tp.if_lt10]
+    ].map(x=>`<div class="lab"><div class="labname">${x[0]}</div><div class="mini"><i style="width:${x[1]||0}%"></i></div><b>${x[1]??'—'}%</b></div>`).join('');
+    const tj=d.top_journal_analysis||{};
+    $('topJournalProbability').innerHTML=(tj.top_journal_probability??'—')+'<span>%</span>';
+    $('topJournalVerdict').textContent=tj.verdict||'—';
+    $('natureScaleProbability').textContent='Estimated probability of >50 IF-equivalent tier: '+(tj.nature_scale_probability??'—')+'%';
+    $('topJournalConfidence').textContent='Model confidence: '+(tj.confidence??'—')+'/100';
+    const ib=tj.exclusive_if_bands||{};
+    $('ifProbabilityBands').innerHTML=['<10','10–20','20–30','30–40','40–50','>50'].map(k=>`<div class="lab"><div class="labname">IF ${k}</div><div class="mini"><i style="width:${ib[k]||0}%"></i></div><b>${ib[k]??'—'}%</b></div>`).join('');
+    const it=d.interpretation||{};
+    $('overallAssessment').textContent=it.overall_assessment||'—';
+    $('whyScore').innerHTML=(it.why_this_score||[]).map(x=>`<div class="riskitem">${esc(x)}</div>`).join('');
+    $('labFactorAnalysis').textContent=it.lab_factor_analysis||'—';
+    $('mainStrengths').innerHTML=(it.strengths||[]).map(x=>`<div class="riskitem"><b>${esc(x.name)}</b><span style="float:right">${x.score}/100</span></div>`).join('') || '<div class="sub">No dominant strength identified.</div>';
+    $('mainWeaknesses').innerHTML=(it.weaknesses||[]).map(x=>`<div class="riskitem"><b>${esc(x.name)}</b><span style="float:right">${x.score}/100</span></div>`).join('') || '<div class="sub">No major conceptual weakness detected.</div>';
+    $('keyRisks').innerHTML=(it.key_risks||[]).map(x=>`<div class="riskitem">⚠ ${esc(x)}</div>`).join('');
+    $('recommendedActions').innerHTML=(it.recommended_actions||[]).map((x,i)=>`<div class="riskitem"><b>${i+1}.</b> ${esc(x)}</div>`).join('');
+
+
+    $('projectEcoStatus').textContent=(d.project_ecosystem&&d.project_ecosystem.status)||'Lab context not assessed';
+    $('projectLift').textContent='Lab / authority lift: '+((d.project_authority_lift??0)>=0?'+':'')+(d.project_authority_lift??0)+' points';
+    $('projectEcoDims').innerHTML=((d.project_ecosystem&&d.project_ecosystem.dimensions)||[]).map(x=>`<div class="lab"><div class="labname">${esc(x.name)}</div><div class="mini"><i style="width:${x.score}%"></i></div><b>${x.score}</b></div>`).join('');
+    $('projectImpactDims').innerHTML=(d.project_impact_dimensions||[]).map(x=>`<div class="lab"><div class="labname">${esc(x.name)}</div><div class="mini"><i style="width:${x.score}%"></i></div><b>${x.score}</b></div>`).join('');
+    if(d.pi_resolution && d.pi_resolution.selected){
+      const p=d.pi_resolution.selected;
+      $('resolvedPIProject').innerHTML=`<b>${esc(p.name)}</b> — ${esc((p.institutions||[]).join('; '))}<br>Identity confidence: ${p.identity_confidence}/100 • Topic authority: ${p.topic_specific_authority}/100 • h-index: ${p.h_index} • works: ${p.works_count}<br><span class="sub">Fingerprint: ${esc((p.publication_fingerprint||[]).slice(0,3).join(' | '))}</span>`;
+      $('piAuthorityClass').textContent=(p.authority_class||'')+' — '+p.topic_specific_authority+'/100';
+      $('piResearchDirections').textContent=(p.research_directions||[]).length ? (p.research_directions||[]).join(' • ') : 'Research directions unavailable from current public metadata.';
+      $('piCitations').textContent=(p.cited_by_count||0).toLocaleString();
+      $('piHindex').textContent=p.h_index||0;
+      $('piWorks').textContent=(p.works_count||0).toLocaleString();
+      $('piCitationsPerWork').textContent=p.citations_per_work||0;
+      $('piRepresentativeWorks').innerHTML=(p.publication_fingerprint||[]).slice(0,5).map((t,i)=>`<div style="margin:6px 0">${i+1}. ${esc(t)}</div>`).join('');
+
+      const am=p.authority_metrics||{};
+      $('piAuthorityMetrics').innerHTML=[
+        ['Citation strength',am.citation_strength],
+        ['h-index strength',am.h_index_strength],
+        ['Publication productivity',am.publication_productivity],
+        ['Citation efficiency',am.citation_efficiency],
+        ['Topic relevance',am.topic_relevance]
+      ].map(x=>`<div class="lab"><div class="labname">${x[0]}</div><div class="mini"><i style="width:${x[1]||0}%"></i></div><b>${x[1]||0}</b></div>`).join('');
+
+      if(!$('projectInstitution').value && p.institutions && p.institutions.length){$('projectInstitution').value=p.institutions[0];}
+    } else {
+      $('resolvedPIProject').textContent='No PI resolved yet.';
+    }
+    $('relatedPIsProject').innerHTML=(d.inferred_related_pis||[]).slice(0,8).map(p=>`<div class="riskitem"><b>${esc(p.name)}</b> <span style="float:right">${p.related_pi_score}/100</span><div class="sub">${esc((p.institutions||[]).join('; '))}</div><div class="sub">Topic similarity ${p.direct_topic_similarity} • recent activity ${p.recent_activity_score} • relevant works ${p.relevant_works} • authority signal ${p.authority_signal}</div></div>`).join('');
+$('rec').textContent=d.recommendation;$('counts').textContent=`PubMed strict ≈ ${Number(d.metrics.pubmed_strict).toLocaleString()} • broad ≈ ${Number(d.metrics.pubmed_broad).toLocaleString()} • OpenAlex ≈ ${Number(d.metrics.openalex_total).toLocaleString()}`;
+score('s_hot',d.scores.hotness);score('s_nov',d.scores.novelty);score('s_app',d.scores.application);score('s_fea',d.scores.feasibility);score('s_pub',d.scores.publication_potential);score('s_com',d.scores.competition);score('s_sco',d.scores.scooping);
+$('growth').textContent=`Strict query: ${d.query_plan.strict} • Recent publication momentum: ${d.metrics.publication_growth_pct}% • Competition window: ${d.competition_window}`;
+if(chart)chart.destroy();chart=new Chart($('trendChart'),{type:'line',data:{labels:d.trend.map(x=>x.year),datasets:[{data:d.trend.map(x=>x.count),borderColor:'#70d6c5',backgroundColor:'#70d6c520',fill:true,tension:.34,pointRadius:3}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#7890a5'},grid:{color:'#142432'}},y:{ticks:{color:'#7890a5'},grid:{color:'#142432'}}}}});
+$('risks').innerHTML=d.risks.map(x=>`<div class="riskitem">⚠ ${esc(x)}</div>`).join('');
+$('labs').innerHTML=d.labs.length?d.labs.map(x=>`<div class="lab"><div><div class="labname">${esc(x.institution)}</div><div class="labmeta">${x.papers} sampled papers • ${x.recent} recent • top authors: ${esc(x.top_authors.join(', ')||'—')}</div></div><div class="mini"><i style="width:${x.activity_score}%"></i></div><b>${x.activity_score}</b></div>`).join(''):'<div class="sub">No institution signal returned.</div>';
+$('papers').innerHTML=d.papers.length?d.papers.map(p=>`<div class="paper"><a target="_blank" rel="noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/">${esc(p.title)}</a><div>${esc(p.journal)} • ${esc(p.date)} • PMID ${esc(p.pmid)}</div></div>`).join(''):'<div class="sub">No PubMed sample returned.</div>';
+$('futureSignals').innerHTML=`<div class="sub" style="margin-bottom:10px">${d.metrics.active_grants} active NIH grant signals • ${d.metrics.recent_preprints} recent preprint signals • publication outlook: <b>${esc(d.publication_tier.label)}</b></div>`+(d.grants||[]).slice(0,6).map(g=>`<div class="paper"><b>${esc(g.title)}</b><div>${esc((g.pis||[]).join(', '))} • ${esc(g.org)} • ${esc(g.project_num)}</div></div>`).join('')+(d.preprints||[]).slice(0,6).map(p=>`<div class="paper"><b>${esc(p.title)}</b><div>${esc(p.server)} • ${esc(p.date)} • ${esc(p.author_corresponding_institution||'')}</div></div>`).join('');$('people').innerHTML=d.authors.slice(0,12).map(a=>`<span class="pill">${esc(a.name)} · ${a.sample_papers}</span>`).join('');$('topics').innerHTML=d.topics.map(t=>`<span class="pill">${esc(t.name)}</span>`).join('');
+$('method').innerHTML=esc(d.method_note)+(d.errors?.length?'<br><span class="warning">Source warnings: '+esc(d.errors.join(' | '))+'</span>':'');window.scrollTo({top:360,behavior:'smooth'});
+}
+$('q').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')$('go').click()});
+
+$('predict').onclick=async()=>{
+  let a=$('abs').value.trim();
+  if(a.length<120){$('pstatus').textContent='Please paste a fuller abstract.';return;}
+  $('predict').disabled=true;
+  $('pstatus').textContent='Evaluating scientific impact first, then evidence maturity…';
+  try{
+    let r=await fetch('/api/predict-publication',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({abstract:a,pi_name:$('piName').value,institution:$('institution').value,collaborators:$('collaborators').value})
+    });
+    let d=await r.json();
+    if(d.error)throw new Error(d.error);
+
+    $('pubPrediction').classList.remove('hidden');
+    $('blindscore').innerHTML=d.blind_scientific_score+'<span>/100</span>';
+    $('realworldscore').innerHTML=d.real_world_publication_score+'<span>/100</span>';
+    $('authoritylift').textContent='Authority lift: '+(d.authority_lift>=0?'+':'')+d.authority_lift+' points';
+    $('ecostatus').textContent=d.scientific_ecosystem.status;
+    $('ecodims').innerHTML=d.scientific_ecosystem.dimensions.map(x=>`
+      <div class="lab"><div class="labname">${esc(x.name)}</div>
+      <div class="mini"><i style="width:${x.score}%"></i></div><b>${x.score}</b></div>`).join('');
+    $('conceptscore').innerHTML=d.conceptual_impact_score+'<span>/100</span>';
+    $('maturityscore').innerHTML=d.evidence_maturity_score+'<span>/100</span>';
+    $('conceptceiling').textContent='Conceptual ceiling: '+d.conceptual_ceiling;
+    $('evidenceceiling').textContent='Current evidence: '+d.evidence_ceiling;
+    $('ifband').textContent=d.estimated_if_band;
+    $('pptier').textContent=d.tier;
+    $('pprob').textContent=`P(IF >10): ${d.probabilities.if_gt_10}% • P(IF >20): ${d.probabilities.if_gt_20}% • P(IF >30): ${d.probabilities.if_gt_30}%`;
+
+    $('conceptdims').innerHTML=d.conceptual_dimensions.map(x=>`
+      <div class="lab"><div class="labname">${esc(x.name)}</div>
+      <div class="mini"><i style="width:${x.score}%"></i></div><b>${x.score}</b></div>`).join('');
+
+    $('evidencedims').innerHTML=d.evidence_dimensions.map(x=>`
+      <div class="lab"><div class="labname">${esc(x.name)}</div>
+      <div class="mini"><i style="width:${x.score}%"></i></div><b>${x.score}</b></div>`).join('');
+
+    $('conceptlimit').innerHTML=d.conceptual_limiters.map(x=>`
+      <div class="riskitem">⚠ ${esc(x.name)} <b style="float:right">${x.score}</b></div>`).join('');
+
+    $('evidencelimit').innerHTML=d.evidence_limiters.map(x=>`
+      <div class="riskitem">⚠ ${esc(x.name)} <b style="float:right">${x.score}</b></div>`).join('');
+
+    $('puplift').innerHTML=d.uplift.map(x=>`
+      <div class="riskitem"><b>${esc(x.addition)}</b>
+      <div class="sub">Expected relative uplift: ${esc(x.effect)}</div></div>`).join('');
+
+    $('pnote').textContent=d.note;
+    $('pstatus').textContent='Prediction complete.';
+  }catch(e){
+    $('pstatus').innerHTML='<span class="warning">'+esc(e.message)+'</span>';
+  }finally{
+    $('predict').disabled=false;
+  }
+};
+
+</script>
+
+<script>
+(function(){
+  const g=id=>document.getElementById(id);
+  function escs(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+
+  function renderCandidates(d, containerId, statusId, nameId, instId){
+    const c=g(containerId), status=g(statusId);
+    if(d.resolved && d.selected){
+      const p=d.selected;
+      status.innerHTML=`<b>${escs(d.verification_status||'Verified')}</b><br><b>${escs(p.name)}</b> — ${escs(p.primary_institution||((p.institutions||[])[0]||''))}<br>Cross-source confidence: <b>${d.confidence||p.cross_source_confidence||p.identity_confidence}/100</b>${d.pubmed_verification?` • PubMed matching records: ${d.pubmed_verification.count}`:''}`;
+      if(instId && g(instId) && !g(instId).value && p.institutions && p.institutions.length) g(instId).value=p.institutions[0];
+      c.innerHTML='';
+      return;
+    }
+    if(d.ambiguous){
+      status.innerHTML='<b>Ambiguous identity.</b> Please choose the correct researcher:';
+    } else {
+      status.innerHTML='No sufficiently confident match. Choose a candidate if one is correct:';
+    }
+    c.innerHTML=(d.candidates||[]).map((p,i)=>`
+      <div class="riskitem" style="cursor:pointer" data-i="${i}">
+        <b>${escs(p.name)}</b> <span style="float:right">identity ${p.identity_confidence}/100</span>
+        <div class="sub">Primary match: ${escs(p.primary_institution||((p.institutions||[])[0]||''))}</div>
+        <div class="sub">topic relevance ${p.topic_relevance} • h-index ${p.h_index} • works ${p.works_count} • citations ${(p.cited_by_count||0).toLocaleString()}</div>
+        <div class="sub">${escs((p.publication_fingerprint||[]).slice(0,2).join(' | '))}</div>
+      </div>`).join('');
+    [...c.querySelectorAll('[data-i]')].forEach(el=>{
+      el.onclick=()=>{
+        const p=d.candidates[Number(el.dataset.i)];
+        g(nameId).value=p.name||'';
+        if(instId && g(instId) && p.institutions && p.institutions.length) g(instId).value=p.institutions[0];
+        status.innerHTML=`Selected manually: <b>${escs(p.name)}</b> — ${escs((p.institutions||[]).join('; '))}`;
+        c.innerHTML='';
+      };
+    });
+  }
+
+  async function resolvePI(name, topic, statusId, instId, containerId, nameId){
+    const status=g(statusId);
+    if(!name.trim()){status.textContent='Enter a PI name first.';return;}
+    status.textContent='Verifying identity using name + institution + topic + publication fingerprint + PubMed…';
+    try{
+      const r=await fetch('/api/resolve-pi',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({pi_name:name,topic:topic||'',institution:(instId&&g(instId)?g(instId).value:'')})
+      });
+      const d=await r.json();
+      renderCandidates(d,containerId,statusId,nameId,instId);
+    }catch(e){status.textContent='PI resolution failed: '+e.message;}
+  }
+
+  if(g('resolveProjectPI')) g('resolveProjectPI').onclick=()=>resolvePI(
+    g('projectPI').value,g('q').value,'projectPIStatus','projectInstitution','projectPICandidates','projectPI'
+  );
+  if(g('resolveAbstractPI')) g('resolveAbstractPI').onclick=()=>resolvePI(
+    g('piName').value,g('abs').value,'abstractPIStatus','institution','abstractPICandidates','piName'
+  );
+
+  if(g('inferPIs')) g('inferPIs').onclick=async()=>{
+    const topic=g('q').value.trim(), out=g('relatedPIList');
+    if(!topic){out.textContent='Enter a project idea first.';return;}
+    out.textContent='Ranking related senior authors / PIs by direct topic similarity + recent activity…';
+    try{
+      const r=await fetch('/api/infer-related-pis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic})});
+      const d=await r.json();
+      out.innerHTML=(d.pis||[]).slice(0,10).map(p=>`
+        <div style="margin:7px 0"><b>${escs(p.name)}</b> — ${escs((p.institutions||[]).join('; '))}
+        <br><span class="sub">related score ${p.related_pi_score}/100 • direct similarity ${p.direct_topic_similarity} • recent activity ${p.recent_activity_score}</span></div>`).join('');
+    }catch(e){out.textContent='Could not infer PIs: '+e.message;}
+  };
+})();
+</script>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const q=document.getElementById('q');
+  const pi=document.getElementById('projectPI');
+  const inst=document.getElementById('projectInstitution');
+  const collab=document.getElementById('projectCollaborators');
+  const resolve=document.getElementById('resolveProjectPI');
+  const infer=document.getElementById('inferPIs');
+  const go=document.getElementById('go');
+  if(!q || !pi || !inst || !collab || !go) return;
+
+  const oldParent=q.parentElement;
+  const composer=document.createElement('div');
+  composer.className='project-composer-v11';
+
+  const row1=document.createElement('div');
+  row1.className='project-question-row';
+  const row2=document.createElement('div');
+  row2.className='project-meta-row';
+  const actions=document.createElement('div');
+  actions.className='pi-actions';
+
+  oldParent.insertBefore(composer,q);
+  row1.appendChild(q);
+  row1.appendChild(go);
+
+  row2.appendChild(pi);
+  row2.appendChild(inst);
+  row2.appendChild(collab);
+  if(resolve) actions.appendChild(resolve);
+  if(infer) actions.appendChild(infer);
+  row2.appendChild(actions);
+
+  composer.appendChild(row1);
+  composer.appendChild(row2);
+
+  // Move PI status/candidate panels under the metadata row.
+  const status=document.getElementById('projectPIStatus');
+  const candidates=document.getElementById('projectPICandidates');
+  const related=document.getElementById('relatedPIList');
+  if(status) composer.appendChild(status);
+  if(candidates) composer.appendChild(candidates);
+  if(related) composer.appendChild(related);
+});
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const h=[...document.querySelectorAll('h1')].find(x=>x.textContent.includes('Let Your Research Take Off'));
+  if(h){
+    h.innerHTML='Let Your Research <span class="accent">Take Off</span>';
+  }
+});
+</script>
+
+</body></html>
